@@ -1,7 +1,12 @@
 import readline from "node:readline"
+import { getCommands } from "./commands.js";
 
 export function CleanInput(input: string): string[] {
-  return input.split(" ");
+  return input
+          .toLowerCase()
+          .trim()
+          .split(" ")
+          .filter((word) => word !== "")
 }
 
 export function startREPL(){
@@ -11,6 +16,8 @@ export function startREPL(){
   prompt: "Pokedex > "
 
 })
+
+const command = getCommands();
 
 r1.prompt();
 
@@ -22,7 +29,27 @@ r1.on("line", (line) => {
       return
     }
 
-    console.log(`Your command was: ${words[0].toLowerCase()}`)
+    const commandName = words[0];
+    const cmd = command[commandName];
+
+    if (!cmd){
+      console.log("Unknown Command");
+      r1.prompt();
+      return;
+    }
+
+    try {
+      cmd.callback(command);
+      
+    } catch (e) {
+        console.log(e instanceof Error? e.message: e);
+        
+    }
+
+
+
+
+   
     r1.prompt();
 })
 

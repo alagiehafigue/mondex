@@ -1,6 +1,8 @@
 import type { CLICommand } from "./state.js"
 import { commandExit } from "./command_exist.js"
 import { commandHelp } from "./command_help.js"
+import { commandMap } from "./command_map.js"
+import { commandMapb } from "./command_mapb.js"
 
 
 export function getCommands(): Record<string, CLICommand>{
@@ -14,6 +16,16 @@ export function getCommands(): Record<string, CLICommand>{
       name: "help",
       description: "Displays a help message",
       callback: commandHelp,
+    }, 
+    map: {
+      name: "map",
+      description: "Displays next 20 locations",
+      callback: commandMap,
+    },
+    mapb: {
+      name: "mapb",
+      description: "Displays previous 20 locations",
+      callback: commandMapb,
     }
     
   }

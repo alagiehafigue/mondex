@@ -13,7 +13,7 @@ export function startREPL(state: State){
 
 readline.prompt();
 
-readline.on("line", (line) => {
+readline.on("line", async (line) => {
     const words = CleanInput(line);
 
     if (words.length === 0){
@@ -31,7 +31,7 @@ readline.on("line", (line) => {
     }
 
     try {
-      cmd.callback(state);
+      await cmd.callback(state);
       
     } catch (e) {
         console.log(e instanceof Error? e.message: e);

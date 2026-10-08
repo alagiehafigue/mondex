@@ -1,6 +1,7 @@
-import type { CLICommand } from "./command.js";
+import type { CLICommand } from "./state.js";
+import type { State } from "./state.js";
 
-export function commandHelp(commands: Record<string, CLICommand>){
+export function commandHelp({readline, commands}: State){
 
   console.log("Welcome to the Pokedex!");
   console.log("Usage: \n")

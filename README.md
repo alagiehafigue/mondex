@@ -3,7 +3,6 @@
 A command-line interface (CLI) application built with **TypeScript** and **Node.js** that connects to the PokéAPI. It simulates a game engine loop allowing users to navigate around map regions, explore location areas, encounter and capture wild Pokémon, and inspect their full battle statistics.
 
 ---
-
 ## 🛠️ Tech Stack
 
 <p align="left">
@@ -13,6 +12,8 @@ A command-line interface (CLI) application built with **TypeScript** and **Node.
   <img src="https://shields.io" alt="PokeAPI" />
   <img src="https://shields.io" alt="Ubuntu" />
 </p>
+
+
 
 ---
 

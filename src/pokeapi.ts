@@ -1,10 +1,19 @@
+import { Cache } from "./pokecache.js";
+
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
+  private cache = new Cache(5 * 60 * 1000);
 
   constructor() {}
 
   async fetchLocations(pageURL?: string | null): Promise<ShallowLocations> {
-    const url = pageURL? pageURL: `${PokeAPI.baseURL}/location-area`
+    const url = pageURL ? pageURL : `${PokeAPI.baseURL}/location-area?offset=0&limit=20`;
+    console.log("url", url);
+    const cached = this.cache.get<ShallowLocations>(url);
+    if (cached){
+      console.log("cache hit");
+      return cached;
+    }
     const res = await fetch(url, {
       method: "GET", 
       headers: {
@@ -15,12 +24,18 @@ export class PokeAPI {
     })
 
     const data = await res.json();
+    this.cache.add(url, data)
 
     return data;
   }
 
   async fetchLocation(locationName: string): Promise<Location> {
     const url = `${PokeAPI.baseURL}/location-area/${locationName}`
+    const cached = this.cache.get<Location>(url);
+    if (cached){
+      console.log("cache hit");
+      return cached
+    }
     const res = await fetch(url, {
       method: "GET",
       headers: {
@@ -29,6 +44,7 @@ export class PokeAPI {
       mode: "cors"
     })
     const data = await res.json();
+    this.cache.add(url, data)
     return data;
   }
 }

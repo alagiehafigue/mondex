@@ -31,7 +31,7 @@ readline.on("line", async (line) => {
     }
 
     try {
-      await cmd.callback(state);
+      await cmd.callback(state, ...words.slice(1));
       
     } catch (e) {
         console.log(e instanceof Error? e.message: e);

@@ -6,13 +6,12 @@ A command-line interface (CLI) application built with **TypeScript** and **Node.
 ## 🛠️ Tech Stack
 
 <p align="left">
-  <img src="https://shields.io" alt="TypeScript" />
-  <img src="https://shields.io" alt="NodeJS" />
-  <img src="https://shields.io" alt="Vitest" />
-  <img src="https://shields.io" alt="PokeAPI" />
-  <img src="https://shields.io" alt="Ubuntu" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/PokeAPI-EF5350?style=for-the-badge" alt="PokeAPI" />
+  <img src="https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu" />
 </p>
-
 
 
 ---

@@ -44,7 +44,7 @@ export class Cache {
 
     for (const [key, entry] of this.#cache){
       if (entry.createdAt < cutOff){
-        return this.#cache.delete(key);
+        this.#cache.delete(key);
       }
     }
   }

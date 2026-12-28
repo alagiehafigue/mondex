@@ -50,8 +50,8 @@ Ensure you have [Node.js](https://nodejs.org) installed on your local environmen
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
-   cd pokedex
+   git clone https://github.com/alagiehafigue/mondex.git
+   cd mondex
    ```
 
 2. **Install project dependencies:**

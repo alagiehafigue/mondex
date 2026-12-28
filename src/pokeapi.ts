@@ -8,10 +8,8 @@ export class PokeAPI {
 
   async fetchLocations(pageURL?: string | null): Promise<ShallowLocations> {
     const url = pageURL ? pageURL : `${PokeAPI.baseURL}/location-area?offset=0&limit=20`;
-    console.log("url", url);
     const cached = this.cache.get<ShallowLocations>(url);
     if (cached){
-      console.log("cache hit");
       return cached;
     }
     const res = await fetch(url, {
@@ -33,7 +31,6 @@ export class PokeAPI {
     const url = `${PokeAPI.baseURL}/location-area/${locationName}`
     const cached = this.cache.get<Location>(url);
     if (cached){
-      console.log("cache hit");
       return cached
     }
     const res = await fetch(url, {
@@ -53,7 +50,6 @@ export class PokeAPI {
     const cached = this.cache.get<Pokemon>(url);
 
     if (cached){
-      console.log("cache hit");
       return cached;
     }
     
